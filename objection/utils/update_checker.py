@@ -11,15 +11,10 @@ from ..__init__ import __version__
 objection_path = os.path.join(os.path.expanduser('~'), '.objection')
 version_file = os.path.join(objection_path, 'version_info')
 
-version_data = {
-    'remote_version': '0.0.0',
-    'last_check': datetime.now() - timedelta(days=7)
-}
-
 date_fmt = '%d%m%y %H:%M:%S'
 
 
-def cached_version_data() -> version_data:
+def cached_version_data() -> dict:
     """
         Reads the local version file and returns the
         version data structure
@@ -27,11 +22,14 @@ def cached_version_data() -> version_data:
         :return:version_data
     """
 
-    if not os.path.exists(version_file):
-        return version_data
-
-    with open(version_file, 'r') as f:
-        data = json.load(f)
+    try:
+        with open(version_file, 'r') as f:
+            data = json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {
+            'remote_version': '0.0.0',
+            'last_check': datetime.now() - timedelta(days=7)
+        }
 
     data['last_check'] = datetime.strptime(data['last_check'], date_fmt)
 
@@ -46,11 +44,13 @@ def update_version_cache(version: str) -> None:
         :return:
     """
 
-    version_data['remote_version'] = version
-    version_data['last_check'] = datetime.now().strftime(date_fmt)
+    data = {
+        'remote_version': version,
+        'last_check': datetime.now().strftime(date_fmt)
+    }
 
     with open(version_file, 'w') as f:
-        json.dump(version_data, f)
+        json.dump(data, f)
 
 
 def notify_newer_version() -> None:
