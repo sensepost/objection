@@ -72,12 +72,31 @@ def notify_newer_version() -> None:
                     'https://github.com/sensepost/objection/wiki/Updating\n', dim=True)
 
 
+def update_check_disabled() -> bool:
+    """
+        Checks if the update check was turned off by setting the
+        OBJECTION_NO_UPDATE_CHECK environment variable. Any value
+        other than an empty string, 0, false or no turns it off.
+
+        :return:
+    """
+
+    value = os.environ.get('OBJECTION_NO_UPDATE_CHECK', '').strip().lower()
+
+    return value not in ('', '0', 'false', 'no')
+
+
 def check_version() -> None:
     """
         Checks if the current version of objection is up to date.
 
         :return:
     """
+
+    # packagers and offline users can opt out of the network
+    # request and the upgrade notice entirely
+    if update_check_disabled():
+        return
 
     # if we have not checked for a new version today
     if not (cached_version_data()['last_check'] > datetime.now() - timedelta(hours=23)):
