@@ -29,7 +29,7 @@
   },
   "homepage": "https://github.com/sensepost/objection#readme",
   "dependencies": {
-    "frida-fs": "^7.0.0",
+    "frida-fs": "^7.1.1",
     "frida-java-bridge": "^7",
     "frida-objc-bridge": "^8",
     "frida-screenshot": "^6",
