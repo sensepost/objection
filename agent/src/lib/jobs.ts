@@ -74,7 +74,8 @@ export class Job {
 // a record of all of the jobs in the current process
 let currentJobs: Job[] = [];
 
-export const identifier = (): number => Number(Math.random().toString(36).substring(2, 8));
+// six digits, the same range the Python side uses for its own job ids
+export const identifier = (): number => 100000 + Math.floor(Math.random() * 900000);
 export const all = (): Job[] => currentJobs;
 
 export const add = (jobData: Job): void => {
