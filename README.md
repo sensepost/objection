@@ -23,6 +23,8 @@ Screenshots are available in the [wiki](https://github.com/sensepost/objection/w
 
 Installation is simply a matter of `pip3 install objection`. This will give you the `objection` command. You can update an existing `objection` installation with `pip3 install --upgrade objection`.
 
+objection checks GitHub for a newer release at most once a day when it starts. Set `OBJECTION_NO_UPDATE_CHECK=1` in the environment to turn that check off, for example when objection is installed through a system package manager.
+
 For more detailed update and installation instructions, please refer to the wiki page [here](https://github.com/sensepost/objection/wiki/Installation).
 
 ## license
