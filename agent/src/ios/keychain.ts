@@ -19,6 +19,7 @@ import {
   libObjc, 
   ObjC 
 } from "./lib/libobjc.js";
+import { resolveAccessControlProtection } from "./lib/acl.js";
 import {
   NSDictionary,
   NSMutableDictionary as NSMutableDictionaryType,
@@ -130,10 +131,16 @@ export const listRaw = (): void => {
 export const list = (smartDecode: boolean = false): IKeychainItem[] => {
   return enumerateKeychain().map((entry) => {
     const { data, clazz } = entry;
+    const hasAccessControl = data.containsKey_(kSec.kSecAttrAccessControl);
+    const accessControlDescription = hasAccessControl ?
+      data.objectForKey_(kSec.kSecAttrAccessControl).toString() : "";
+    const protection = resolveAccessControlProtection(
+      accessControlDescription,
+      bytesToUTF8(data.objectForKey_(kSec.kSecAttrAccessible)),
+    );
     return {
-      access_control: (data.containsKey_(kSec.kSecAttrAccessControl)) ? decodeAcl(data) : "",
-      accessible_attribute: reverseEnumLookup(kSec,
-        bytesToUTF8(data.objectForKey_(kSec.kSecAttrAccessible))),
+      access_control: hasAccessControl ? decodeAcl(data) : "",
+      accessible_attribute: reverseEnumLookup(kSec, protection),
       account: bytesToUTF8(data.objectForKey_(kSec.kSecAttrAccount)),
       alias: bytesToUTF8(data.objectForKey_(kSec.kSecAttrAlias)),
       comment: bytesToUTF8(data.objectForKey_(kSec.kSecAttrComment)),

@@ -9,6 +9,7 @@
     "prepare": "npm run build",
     "build": "frida-compile src/index.ts -o ../objection/agent.js -T none",
     "watch": "frida-compile src/index.ts -o ../objection/agent.js -w",
+    "test": "node --test test/acl.test.ts",
     "lint": "tslint -c tslint.json 'src/**/*.ts'"
   },
   "repository": {
